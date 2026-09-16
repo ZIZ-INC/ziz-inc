@@ -80,7 +80,7 @@ svg {
   flex-shrink: 0;
 }
 .landing {
-  max-width: 1600px;
+  width: 100%;
   margin: auto;
   padding: 24px 25px;
 }
@@ -303,10 +303,7 @@ svg {
   overflow: hidden;
   transition: transform 0.2s;
 }
-.service-card:hover {
-  transform: translateY(-6px);
-}
-.service-card:first-child {
+.service-card:focus-within {
   background: var(--blue);
   color: white;
 }
@@ -455,8 +452,8 @@ svg {
   letter-spacing: -0.06em;
   margin: 28px 0 38px;
 }
-.benefit-grid article:nth-child(2) .big-number,
-.benefit-grid article:nth-child(2) h3 {
+.benefit-grid article:focus-visible .big-number,
+.benefit-grid article:focus-visible h3 {
   color: var(--blue);
 }
 .benefit-grid h3 {
@@ -541,14 +538,13 @@ svg {
   left: -9px;
   right: auto;
 }
-.timeline article:first-child {
+.timeline article.is-passed {
   color: #2945d8;
-  border-color: #2945d8;
 }
-.timeline article:first-child:after {
+.timeline article.is-passed:after {
   background: #2945d8;
 }
-.timeline article > span {
+.timeline .step-content > span {
   font-size: 64px;
   font-weight: 900;
 }
@@ -1053,7 +1049,7 @@ svg {
     left: -9px;
     right: auto;
   }
-  .timeline article > span {
+  .timeline .step-content > span {
     font-size: 48px;
   }
   .timeline h3 {

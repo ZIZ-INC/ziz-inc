@@ -1,8 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { useLandingMotion } from "./use-landing-motion";
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, Menu, X } from "lucide-react";
 import { Brand } from "./brand";
+import "./landing-motion.css";
 
 const services = [
   [
@@ -124,7 +127,7 @@ function SectionHeading({
   text: string;
 }) {
   return (
-    <div className="section-heading">
+    <div className="section-heading" data-reveal>
       <h2>{children}</h2>
       <p className="side-note">{text}</p>
     </div>
@@ -135,8 +138,19 @@ export function Landing() {
   useEffect(() => setReady(true), []);
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState("all");
+  const root = useRef<HTMLElement>(null);
+  useLandingMotion(root, filter);
+  function changeFilter(next: string) {
+    if (next === filter) return;
+    if (
+      document.startViewTransition &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.startViewTransition(() => flushSync(() => setFilter(next)));
+    } else setFilter(next);
+  }
   return (
-    <main className="landing">
+    <main className="landing" ref={root}>
       <a className="skip-link" href="#about">
         К содержимому
       </a>
@@ -207,7 +221,7 @@ export function Landing() {
         </SectionHeading>
         <div className="service-grid">
           {services.map(([name, image, description], i) => (
-            <article className="service-card" key={name}>
+            <article className="service-card" key={name} data-reveal>
               <span className="service-number">0{i + 1}</span>
               <img
                 src={`/assets/${image}.webp`}
@@ -242,17 +256,20 @@ export function Landing() {
               aria-pressed={filter === id}
               disabled={!ready}
               className={filter === id ? "active" : ""}
-              onClick={() => setFilter(id)}
+              onClick={() => changeFilter(id)}
             >
               {label}
             </button>
           ))}
         </div>
-        <div className="project-grid">
+        <div className="project-grid" data-reveal>
           {projects
             .filter((p) => filter === "all" || p.type === filter)
             .map((p) => (
-              <article key={p.title} className={`project-card ${p.image}`}>
+              <article
+                key={`${filter}-${p.title}`}
+                className={`project-card ${p.image}`}
+              >
                 <h3>{p.title}</h3>
                 <p>{p.description}</p>
                 <img
@@ -278,7 +295,7 @@ export function Landing() {
         </SectionHeading>
         <div className="benefit-grid">
           {benefits.map(([title, text], i) => (
-            <article key={title}>
+            <article key={title} data-reveal tabIndex={0}>
               <div className="big-number">0{i + 1}</div>
               <h3>{title}</h3>
               <p>{text}</p>
@@ -292,7 +309,7 @@ export function Landing() {
             ["halyk", "Halyk"],
             ["terricon", "Terricon Valley"],
           ].map(([src, alt]) => (
-            <div key={src}>
+            <div key={src} data-reveal>
               <img
                 src={`/assets/${src}.webp`}
                 alt={alt}
@@ -312,9 +329,11 @@ export function Landing() {
         <div className="timeline">
           {steps.map(([title, text], i) => (
             <article key={title}>
-              <span>0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{text}</p>
+              <div className="step-content" data-reveal>
+                <span>0{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
             </article>
           ))}
         </div>

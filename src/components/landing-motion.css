@@ -1,0 +1,328 @@
+/* Motion preserves the original grid, card dimensions and section spacing. */
+.project-grid {
+  view-transition-name: project-gallery;
+}
+::view-transition-group(project-gallery) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(project-gallery) {
+  animation-duration: 0.2s;
+}
+::view-transition-new(project-gallery) {
+  animation-duration: 0.45s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-grid {
+    view-transition-name: none;
+  }
+}
+.landing {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.landing [data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out),
+    translate 0.7s var(--ease-out);
+}
+.landing.motion-ready [data-reveal]:not(.is-visible) {
+  opacity: 0;
+  translate: 0 24px;
+}
+.service-card:nth-child(2),
+.benefit-grid article:nth-child(2),
+.partners > :nth-child(2) {
+  transition-delay: 60ms;
+}
+.service-card:nth-child(3),
+.benefit-grid article:nth-child(3),
+.partners > :nth-child(3) {
+  transition-delay: 120ms;
+}
+.service-card:nth-child(4),
+.benefit-grid article:nth-child(4),
+.partners > :nth-child(4) {
+  transition-delay: 180ms;
+}
+.landing .service-card {
+  transition:
+    background-color 0.45s var(--ease-out),
+    color 0.35s ease,
+    box-shadow 0.45s ease,
+    opacity 0.7s var(--ease-out),
+    translate 0.7s var(--ease-out);
+}
+.service-card > img {
+  transition:
+    transform 0.75s var(--ease-out),
+    filter 0.75s ease;
+}
+.text-link svg,
+.button svg {
+  transition: transform 0.35s var(--ease-out);
+}
+.text-link:hover svg,
+.text-link:focus-visible svg {
+  transform: translate(3px, -3px);
+}
+.button:hover svg {
+  transform: translateX(4px);
+}
+.service-card:focus-within > img {
+  transform: translateY(-5px) scale(1.035);
+}
+.filters button {
+  position: relative;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease;
+}
+.filters button {
+  border-bottom-color: transparent;
+}
+.filters button.active {
+  border-bottom-color: transparent;
+}
+.filters button::after {
+  content: "";
+  position: absolute;
+  height: 3px;
+  background: #fff;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease-out);
+  transform-origin: center;
+}
+.filters button.active::after {
+  transform: scaleX(1);
+}
+.filters button:hover {
+  color: #fff;
+  background: #ffffff0c;
+}
+.project-card {
+  animation: project-arrive 0.65s var(--ease-out) backwards;
+  transition:
+    box-shadow 0.45s ease,
+    transform 0.5s var(--ease-out);
+}
+.project-card:nth-child(2) {
+  animation-delay: 70ms;
+}
+.project-card:nth-child(3) {
+  animation-delay: 140ms;
+}
+.project-card:nth-child(4) {
+  animation-delay: 210ms;
+}
+.project-card > img {
+  transform-origin: 50% 65%;
+  transition: transform 0.85s var(--ease-out);
+}
+.project-card h3 {
+  transition: color 0.35s ease;
+}
+.project-tags span {
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    transform 0.5s var(--ease-out);
+}
+.benefit-grid article {
+  position: relative;
+  isolation: isolate;
+  outline-offset: 8px;
+}
+.benefit-grid article::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -12px;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #3155ff20, #3155ff00 80%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+.benefit-grid .big-number,
+.benefit-grid h3 {
+  transition:
+    color 0.4s ease,
+    transform 0.6s var(--ease-out);
+}
+.benefit-grid article:focus-visible::before {
+  opacity: 1;
+}
+.partners > div {
+  transition:
+    background 0.35s ease,
+    opacity 0.7s var(--ease-out),
+    translate 0.7s var(--ease-out);
+}
+.partners img {
+  transition: transform 0.5s var(--ease-out);
+}
+.timeline {
+  position: relative;
+  --timeline-progress: 0;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  background: #2945d8;
+  transform: scaleY(var(--timeline-progress));
+  transform-origin: top;
+  pointer-events: none;
+  z-index: 1;
+}
+.timeline article {
+  transition: color 0.45s ease;
+}
+.timeline article::after {
+  z-index: 2;
+  transition:
+    background-color 0.45s ease,
+    box-shadow 0.6s ease,
+    transform 0.6s var(--ease-out);
+}
+.timeline article.is-current::after {
+  box-shadow:
+    0 0 0 7px #3155ff15,
+    0 0 0 14px #3155ff08;
+  transform: scale(1.12);
+}
+.timeline .step-content {
+  transition-duration: 0.85s;
+}
+.timeline article:nth-child(odd) .step-content:not(.is-visible) {
+  --step-x: -20px;
+}
+.timeline article:nth-child(even) .step-content:not(.is-visible) {
+  --step-x: 20px;
+}
+.motion-ready .timeline .step-content:not(.is-visible) {
+  translate: var(--step-x, 0) 18px;
+}
+.timeline .step-content > span,
+.timeline h3 {
+  transition: color 0.45s ease;
+}
+.hero-copy {
+  animation: hero-arrive 0.9s var(--ease-out) both;
+}
+.hero-tags {
+  animation: hero-arrive 1s 0.18s var(--ease-out) both;
+}
+@keyframes project-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 16px 38px #153cf522;
+  }
+  .service-card:hover > img {
+    transform: translateY(-5px) scale(1.035);
+    filter: drop-shadow(0 12px 16px #002dbb26);
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px #0d248833;
+  }
+  .project-card:hover > img {
+    transform: translateY(-6px) scale(1.035);
+  }
+  .project-card:hover h3 {
+    color: var(--blue);
+  }
+  .project-card:hover .project-tags span {
+    transform: translateY(-3px);
+    background: #edf1ff;
+  }
+  .project-card:hover .project-tags span:nth-child(2) {
+    transition-delay: 35ms;
+  }
+  .project-card:hover .project-tags span:nth-child(3) {
+    transition-delay: 70ms;
+  }
+  .benefit-grid article:hover .big-number,
+  .benefit-grid article:hover h3 {
+    color: var(--blue);
+  }
+  .benefit-grid article:hover::before {
+    opacity: 1;
+  }
+  .benefit-grid article:hover .big-number {
+    transform: translateY(-4px);
+  }
+  .partners > div:hover {
+    background: #25262e;
+  }
+  .partners > div:hover img {
+    transform: scale(1.06);
+  }
+  .timeline article:hover h3 {
+    color: var(--blue);
+  }
+}
+@media (max-width: 480px) {
+  .timeline::before {
+    left: 0;
+    width: 2px;
+  }
+  .motion-ready .timeline .step-content:not(.is-visible) {
+    translate: 0 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .project-card:hover,
+  .project-card:hover > img,
+  .service-card:hover > img,
+  .benefit-grid article:hover .big-number {
+    transform: none;
+  }
+}
+@media print {
+  .landing [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
