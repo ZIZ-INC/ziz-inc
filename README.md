@@ -115,4 +115,6 @@ E2E использует установленный Google Chrome (`channel: chr
 
 Приложение подготовлено для Vercel: импортируйте Git-репозиторий как Next.js-проект, добавьте `APP_SECRET`, `AI_MODE`, `PAYMENT_MODE` и необходимые ключи, затем Deploy. Демо-публикация: `AI_MODE=demo`, `PAYMENT_MODE=mock`. Для загрузок на Vercel учитывайте лимит тела serverless-платформы (может быть меньше локальных 10 МБ); крупные файлы потребуют прямой загрузки в object storage. Для полного локального лимита используйте Node-хостинг с контролируемым reverse proxy.
 
+Сайт: https://ziz-inc.vercel.app · AI-чат: https://ziz-inc.vercel.app/proposal.
+
 Репозиторий: https://github.com/Nariman321/ziz-inc. Секреты хранятся в игнорируемом `.env.local` и серверных переменных Vercel; их нельзя добавлять в Git. Платёжный режим остаётся `mock` до подключения реквизитов реального платёжного шлюза.
