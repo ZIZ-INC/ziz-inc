@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.design/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.pdf
+*.docx
+!templates/*.docx
+data/
+.vercel/
