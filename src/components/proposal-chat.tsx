@@ -4,6 +4,8 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUp,
+  ArrowUpRight,
+  QrCode,
   Check,
   Download,
   FileText,
@@ -21,6 +23,7 @@ import { ProposalDocument } from "./proposal-document";
 import { money, type Proposal } from "@/lib/proposal";
 import type { Payment, PaymentStatus } from "@/lib/server/payments";
 import "./proposal.css";
+import "./proposal-polish.css";
 
 type Result = { proposal: Proposal; token: string };
 type PaymentResult = { payment: Payment; token: string; qr: string };
@@ -104,7 +107,13 @@ export function ProposalChat() {
     };
   }, []);
   useEffect(() => {
-    bottom.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    if (!messages.length) return;
+    bottom.current?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+      block: "end",
+    });
   }, [messages.length, result]);
   useEffect(() => {
     if (paymentOpen) dialogRef.current?.showModal();
@@ -399,6 +408,9 @@ export function ProposalChat() {
       </header>
       <div className="chat-layout">
         <aside className="chat-sidebar">
+          <div className="studio-art" aria-hidden="true">
+            <img src="/assets/ai.webp" alt="" width="350" height="240" />
+          </div>
           <span className="eyebrow">ОТ ИДЕИ ДО ЗАПУСКА</span>
           <h1>
             Ваш проект.
@@ -528,7 +540,20 @@ export function ProposalChat() {
                   <strong>Предложение готово</strong>
                   <span>Можно уточнить в следующем сообщении</span>
                 </div>
-                <ProposalDocument proposal={result.proposal} />
+                <div className="proposal-overview">
+                  <div>
+                    <span>Стоимость проекта</span>
+                    <strong>{money(result.proposal.total)}</strong>
+                  </div>
+                  <div>
+                    <span>Срок разработки</span>
+                    <strong>{result.proposal.days} дней</strong>
+                  </div>
+                  <div>
+                    <span>Путь к запуску</span>
+                    <strong>5 этапов</strong>
+                  </div>
+                </div>
                 <div className="result-actions">
                   <button
                     className="button"
@@ -548,10 +573,23 @@ export function ProposalChat() {
                     onClick={pay}
                     disabled={!!busy}
                   >
-                    {config?.payment === "mock"
-                      ? "Тестовая оплата"
-                      : "Предоплата Kaspi"}{" "}
-                    · {money(Math.ceil(result.proposal.total / 2))}
+                    <span className="pay-brand">
+                      <QrCode size={28} />
+                      <span>
+                        Kaspi <b>QR</b>
+                      </span>
+                    </span>
+                    <span className="pay-details">
+                      <strong>
+                        {money(Math.ceil(result.proposal.total / 2))}
+                      </strong>
+                      <span>
+                        {config?.payment === "mock"
+                          ? "Тестовая оплата"
+                          : "Предоплата 50%"}
+                      </span>
+                    </span>
+                    <ArrowUpRight size={22} />
                   </button>
                 </div>
                 <p className="payment-caption">
@@ -560,6 +598,14 @@ export function ProposalChat() {
                     ? "В деморежиме деньги не списываются."
                     : "Оплачивая, вы подтверждаете согласованные с менеджером объём и стоимость работ."}
                 </p>
+                <div
+                  className="document-preview"
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Предпросмотр коммерческого предложения"
+                >
+                  <ProposalDocument proposal={result.proposal} />
+                </div>
               </div>
             )}
             <div ref={bottom} />
@@ -714,6 +760,7 @@ export function ProposalChat() {
       <dialog
         ref={dialogRef}
         className="payment-dialog"
+        aria-labelledby="payment-title"
         onCancel={() => setPaymentOpen(false)}
         onClose={() => setPaymentOpen(false)}
       >
@@ -727,9 +774,19 @@ export function ProposalChat() {
         {payment && (
           <>
             <span className="kaspi-label">
+              <span className="kaspi-symbol">
+                <QrCode size={25} />
+              </span>{" "}
               Kaspi <b>QR</b>
             </span>
-            <h2>
+            <div className="payment-merchant">
+              <span>Z</span>
+              <div>
+                <strong>ZIZ INC.</strong>
+                <p>Разработка цифровых продуктов</p>
+              </div>
+            </div>
+            <h2 id="payment-title">
               {status === "paid"
                 ? "Оплата подтверждена"
                 : "Предоплата за проект"}
@@ -737,7 +794,9 @@ export function ProposalChat() {
             <p className="payment-amount">{money(payment.payment.amount)}</p>
             {payment.payment.mode === "mock" && (
               <p className="demo-notice">
-                ТЕСТОВЫЙ РЕЖИМ · Этот QR-код не переводит деньги.
+                <b>ТЕСТОВЫЙ РЕЖИМ</b>
+                <br />
+                Этот QR-код не переводит деньги.
               </p>
             )}
             {status === "paid" ? (
@@ -751,17 +810,21 @@ export function ProposalChat() {
               </div>
             ) : (
               <>
-                <img
-                  className="qr-image"
-                  src={payment.qr}
-                  width="250"
-                  height="250"
-                  alt={
-                    payment.payment.mode === "mock"
-                      ? "Демонстрационный QR-код"
-                      : "QR-код для оплаты в Kaspi"
-                  }
-                />
+                <div
+                  className={`qr-frame ${status !== "pending" ? "qr-inactive" : ""}`}
+                >
+                  <img
+                    className="qr-image"
+                    src={payment.qr}
+                    width="250"
+                    height="250"
+                    alt={
+                      payment.payment.mode === "mock"
+                        ? "Демонстрационный QR-код"
+                        : "QR-код для оплаты в Kaspi"
+                    }
+                  />
+                </div>
                 <p role="status">
                   {status === "pending"
                     ? `Ожидаем оплату · ${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`
@@ -772,13 +835,19 @@ export function ProposalChat() {
                         : "Статус неизвестен. Свяжитесь с менеджером перед повторной оплатой."}
                 </p>
                 {payment.payment.mode === "mock" && status === "pending" && (
-                  <button
-                    className="button wide"
-                    disabled={!!busy}
-                    onClick={simulate}
-                  >
-                    Симулировать успешную оплату
-                  </button>
+                  <>
+                    <p className="qr-instruction">
+                      В реальном режиме: откройте приложение <b>Kaspi.kz</b>,
+                      выберите Kaspi QR и наведите камеру на код.
+                    </p>
+                    <button
+                      className="button wide"
+                      disabled={!!busy}
+                      onClick={simulate}
+                    >
+                      Симулировать успешную оплату
+                    </button>
+                  </>
                 )}
                 {payment.payment.mode === "gateway" && status === "pending" && (
                   <p>
@@ -804,7 +873,12 @@ export function ProposalChat() {
                 {error}
               </p>
             )}
-            <small>Заказ {payment.payment.id.slice(0, 12)}</small>
+            <div className="payment-receipt">
+              <span>Назначение</span>
+              <strong>Предоплата за проект · 50%</strong>
+              <span>Заказ</span>
+              <strong>{payment.payment.id.slice(0, 12)}</strong>
+            </div>
           </>
         )}
       </dialog>
