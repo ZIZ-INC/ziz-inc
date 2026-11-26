@@ -150,17 +150,6 @@
   align-items: flex-start;
   gap: 14px;
 }
-.assistant-avatar {
-  width: 38px;
-  height: 38px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--blue);
-  color: white;
-  border-radius: 12px;
-  flex-shrink: 0;
-}
 .assistant-message strong {
   font-size: 16px;
   display: block;

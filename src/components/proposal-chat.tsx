@@ -487,9 +487,6 @@ export function ProposalChat() {
           </div>
           <div className="conversation">
             <div className="assistant-message">
-              <span className="assistant-avatar">
-                <Sparkles size={20} />
-              </span>
               <div>
                 <strong>Давайте создадим что-то полезное.</strong>
                 <p>

@@ -146,10 +146,6 @@
 .conversation {
   padding: 30px;
 }
-.assistant-avatar {
-  background: linear-gradient(145deg, #637cff, #3155ff);
-  box-shadow: 0 5px 14px #3155ff28;
-}
 .assistant-message strong {
   font-size: 19px;
   letter-spacing: -0.04em;
