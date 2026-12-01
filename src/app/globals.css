@@ -142,15 +142,22 @@ svg {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  /* Proportions follow the Figma logo: mark 320, wordmark 204, gap 72 units */
+  gap: 0.28em;
   font-size: 29px;
-  letter-spacing: -1px;
-  font-weight: 900;
+  line-height: 1;
   white-space: nowrap;
 }
 .brand img {
-  width: 34px;
-  height: 36px;
+  width: auto;
+  height: 1.24em;
+  flex-shrink: 0;
+}
+.brand-word {
+  height: 0.79em;
+  width: auto;
+  aspect-ratio: 1085.1 / 204;
+  flex-shrink: 0;
 }
 .hero {
   height: 876px;
